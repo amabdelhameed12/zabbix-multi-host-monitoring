@@ -9,15 +9,15 @@ AGENT_HOSTNAME="${2:?usage: $0 <zabbix-server-ip> <hostname-in-zabbix>}"
 CONF="/etc/zabbix/zabbix_agent2.conf"
 
 if command -v dnf >/dev/null 2>&1; then
-  rpm -Uvh https://repo.zabbix.com/zabbix/7.0/rhel/9/x86_64/zabbix-release-latest.el9.noarch.rpm || true
+  rpm -Uvh https://repo.zabbix.com/zabbix/6.4/rhel/9/x86_64/zabbix-release-latest-6.4.el9.noarch.rpm || true
   dnf clean all
   dnf install -y zabbix-agent2
   systemctl enable --now firewalld
   firewall-cmd --permanent --add-port=10050/tcp
   firewall-cmd --reload
 elif command -v apt-get >/dev/null 2>&1; then
-  wget -q https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_7.0+ubuntu22.04_all.deb
-  dpkg -i zabbix-release_latest_7.0+ubuntu22.04_all.deb
+  wget -q https://repo.zabbix.com/zabbix/6.4/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_6.4+ubuntu22.04_all.deb
+  dpkg -i zabbix-release_latest_6.4+ubuntu22.04_all.deb
   apt-get update
   apt-get install -y zabbix-agent2
   ufw allow 10050/tcp || true

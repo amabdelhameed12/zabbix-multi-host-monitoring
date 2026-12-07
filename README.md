@@ -1,4 +1,4 @@
-# Multi-Host Monitoring with Zabbix 7.0 - Vagrant + Bash
+# Multi-Host Monitoring with Zabbix 6.4 - Vagrant + Bash
 
 A Zabbix server on its own VM that monitors the hosts of a 5-tier Java web application (Nginx, Tomcat, MariaDB, Memcached, RabbitMQ). The server is installed with one script and every monitored host gets the Zabbix agent with a second, reusable script.
 
@@ -64,9 +64,11 @@ vagrant ssh db01 -c "sudo bash /vagrant/zabbix-agent.sh 192.168.56.10 db01"
 
 ## Screenshots
 
-_Add your own screenshots here (hosts list, a host dashboard, a trigger)._
+![Zabbix hosts](zabbix-hosts.png)
+
+![Latest data](zabbix-latest-data.png)
 
 ## References
 
-- [Zabbix 7.0 installation](https://www.zabbix.com/download?zabbix=7.0&os_distribution=centos&os_version=9&components=server_frontend_agent_2&db=mysql&ws=apache)
-- [Zabbix agent 2](https://www.zabbix.com/documentation/7.0/en/manual/concepts/agent2)
+- [Zabbix 6.4 installation](https://www.zabbix.com/download?zabbix=6.4&os_distribution=centos&os_version=9&components=server_frontend_agent_2&db=mysql&ws=apache)
+- [Zabbix agent 2](https://www.zabbix.com/documentation/6.4/en/manual/concepts/agent2)

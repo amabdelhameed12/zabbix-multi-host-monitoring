@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Installs Zabbix 7.0 server, web frontend (Apache) and MariaDB on CentOS Stream 9.
+# Installs Zabbix 6.4 server, web frontend (Apache) and MariaDB on CentOS Stream 9.
 # Database passwords are generated on the first run and stored in a root-only file.
 set -euo pipefail
 
-ZBX_REPO="https://repo.zabbix.com/zabbix/7.0/rhel/9/x86_64/zabbix-release-latest.el9.noarch.rpm"
+ZBX_REPO="https://repo.zabbix.com/zabbix/6.4/rhel/9/x86_64/zabbix-release-latest-6.4.el9.noarch.rpm"
 ZBX_DB="zabbix"
 ZBX_DB_USER="zabbix"
 CRED_FILE="/root/.zabbix-credentials"
